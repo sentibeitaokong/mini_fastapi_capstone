@@ -1,0 +1,46 @@
+[project]
+name = "mini-fastapi-capstone"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sentibeitaokong", email = "1120996904@qq.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+]
+
+[project.scripts]
+mini-fastapi-capstone = "mini_fastapi_capstone:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length=100
+target-version='py312'
+
+# Ruff 规范配置
+[tool.ruff.lint]
+select=['E','W','F','I','B','UP']
+ignore=['E501']
+
+#pytest + pytest-asyncio 异步测试配置
+[tool.pytest.ini_options]
+pythonpath=['src']
+testpaths=['tests']
+asyncio_mode='auto'
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-v"
+
+
